@@ -1,0 +1,20 @@
+﻿@page
+@model WeekStyle.Pages.Usuarios.LoginModel
+
+<div class="container py-5 text-light">
+    <h2>Login</h2>
+
+    @if (TempData["error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["error"]</div>
+    }
+
+    <form method="post">
+        <input class="form-control mb-2" asp-for="Email" placeholder="Email" required />
+        <input class="form-control mb-2" asp-for="Senha" placeholder="Senha" type="password" required />
+
+        <button class="btn btn-success w-100">Entrar</button>
+    </form>
+
+    <a asp-page="/Usuarios/Cadastro">Criar conta</a>
+</div>

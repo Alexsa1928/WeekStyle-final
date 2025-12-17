@@ -1,0 +1,17 @@
+﻿@page
+@model WeekStyle.Pages.login.loginModel
+
+<h2>Login do Administrador</h2>
+
+@if (TempData["error"] != null)
+{
+    <p style="color:red">@TempData["error"]</p>
+}
+
+<form method="post">
+    <input type="text" name="usuario" placeholder="Usuário" required />
+    <br />
+    <input type="password" name="senha" placeholder="Senha" required />
+    <br />
+    <button>Entrar</button>
+</form>

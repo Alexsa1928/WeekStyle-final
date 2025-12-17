@@ -1,0 +1,224 @@
+﻿@page
+@model WeekStyle.Pages.administrador.vendasModel
+
+@if (TempData["msg"] != null)
+{
+    <div class="success">@TempData["msg"]</div>
+}
+@if (TempData["error"] != null)
+{
+    <div class="error">@TempData["error"]</div>
+}
+
+<h1 class="title">Painel de Vendas</h1>
+
+<div class="stats">
+    <div class="card">
+        <h2>Total faturado</h2>
+        <span>R$ @Model?.Total.ToString("F2")</span>
+    </div>
+
+    <div class="card">
+        <h2>Vendas</h2>
+        <span>@(Model?.Vendas?.Count ?? 0)</span>
+    </div>
+</div>
+
+<div class="panel">
+    <table class="table">
+        <tr>
+            <th>#</th>
+            <th>Produto</th>
+            <th>Preço</th>
+            <th>Ação</th>
+        </tr>
+
+        @foreach (var item in Model.Vendas)
+        {
+            <tr>
+                <td>@item.Item1</td>
+                <td>@item.Item2</td>
+                <td>R$ @item.Item3.ToString("F2")</td>
+                <td>
+                    <form method="post" asp-page-handler="Excluir">
+                        <input type="hidden" name="id" value="@item.Item1" />
+                        <button>Excluir</button>
+                    </form>
+                </td>
+            </tr>
+        }
+
+
+    </table>
+</div>
+
+<a class="btn" asp-page="/administrador/cadAdministrador">Voltar ao Cadastro</a>
+
+
+<style>
+    :root {
+        --bg: #020617;
+        --card: #0f172a;
+        --card-hover: #111c44;
+        --primary: #38bdf8;
+        --success: #22c55e;
+        --danger: #ef4444;
+        --text: #e5e7eb;
+        --muted: #94a3b8;
+    }
+
+    body {
+        background: linear-gradient(135deg, #020617, #020617);
+        color: var(--text);
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    .title {
+        text-align: center;
+        margin: 30px 0;
+        font-size: 2.2rem;
+        font-weight: 600;
+        color: var(--primary);
+    }
+
+    /* ALERTAS */
+    .success, .error {
+        width: 60%;
+        margin: 15px auto;
+        padding: 12px;
+        border-radius: 8px;
+        text-align: center;
+        font-weight: 500;
+    }
+
+    .success {
+        background: rgba(34,197,94,.15);
+        color: var(--success);
+        border: 1px solid var(--success);
+    }
+
+    .error {
+        background: rgba(239,68,68,.15);
+        color: var(--danger);
+        border: 1px solid var(--danger);
+    }
+
+    /* CARDS */
+    .stats {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+    }
+
+    .card {
+        background: var(--card);
+        padding: 25px;
+        border-radius: 16px;
+        text-align: center;
+        width: 220px;
+        box-shadow: 0 10px 30px rgba(0,0,0,.3);
+        transition: transform .3s, background .3s;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: var(--card-hover);
+        }
+
+        .card h2 {
+            font-size: 1rem;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .card span {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+    /* PAINEL */
+    .panel {
+        margin: 0 auto 30px;
+        width: 85%;
+        background: var(--card);
+        padding: 25px;
+        border-radius: 16px;
+        box-shadow: 0 15px 40px rgba(0,0,0,.4);
+        overflow-x: auto;
+    }
+
+    /* TABELA */
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .table th {
+            background: #020617;
+            padding: 14px;
+            text-align: left;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .table td {
+            padding: 12px;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .table tr:hover {
+            background: rgba(56,189,248,.05);
+        }
+
+    /* BOTÕES */
+    button {
+        background: var(--danger);
+        color: white;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: background .3s, transform .2s;
+    }
+
+        button:hover {
+            background: #dc2626;
+            transform: scale(1.05);
+        }
+
+    .btn {
+        display: block;
+        width: max-content;
+        margin: 0 auto 40px;
+        background: var(--primary);
+        color: #020617;
+        padding: 12px 20px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: opacity .3s, transform .2s;
+    }
+
+        .btn:hover {
+            opacity: .85;
+            transform: translateY(-3px);
+        }
+
+    /* RESPONSIVO */
+    @@media (max-width: 768px) {
+        .panel
+
+    {
+        width: 95%;
+    }
+
+    .stats {
+        gap: 15px;
+    }
+
+    }
+</style>

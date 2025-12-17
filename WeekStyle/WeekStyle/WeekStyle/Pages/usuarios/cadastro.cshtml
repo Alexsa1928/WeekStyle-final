@@ -1,0 +1,13 @@
+﻿@page
+@model WeekStyle.Pages.Usuarios.CadastroModel
+
+<div class="container py-5 text-light">
+    <h2>Criar Conta</h2>
+
+    <form method="post">
+        <input class="form-control mb-2" asp-for="Email" placeholder="Email" required />
+        <input class="form-control mb-2" asp-for="Senha" placeholder="Senha" type="password" required />
+
+        <button class="btn btn-primary w-100">Cadastrar</button>
+    </form>
+</div>

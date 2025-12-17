@@ -1,0 +1,15 @@
+﻿@page
+@model WeekStyle.Pages.administrador.cadAdministradorModel
+@{
+}
+
+<h2>Cadastrar Produto</h2>
+
+<form method="post">
+    <input type="text" name="Nome" placeholder="Nome da roupa" required />
+    <input type="number" name="Preco" step="0.01" placeholder="Preço" required />
+    <button type="submit">Salvar</button>
+</form>
+
+<br />
+<a asp-page="/administrador/vendas">Ver Vendas</a>

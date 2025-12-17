@@ -1,0 +1,27 @@
+﻿@page
+@model WeekStyle.Pages.Carrinho.IndexModel
+
+<div class="container py-5 text-light">
+    <h2 class="text-info mb-4">Seu Carrinho</h2>
+
+    @if (Model.Itens.Count == 0)
+    {
+        <p class="text-secondary">Seu carrinho está vazio.</p>
+    }
+    else
+    {
+        @foreach (var item in Model.Itens)
+        {
+            <div class="d-flex justify-content-between border-bottom py-2">
+                <span>@item.Nome (x@item.Quantidade)</span>
+                <span>R$ @item.Preco.ToString("F2")</span>
+            </div>
+        }
+
+        <h4 class="mt-4">Total: R$ @Model.Total.ToString("F2")</h4>
+
+        <a asp-page="/Checkout/Index" class="btn btn-success mt-3">
+            Finalizar Compra
+        </a>
+    }
+</div>
